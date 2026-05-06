@@ -1,0 +1,182 @@
+/* ============================================
+   STYLE.CSS — Fares Profile Page (Centered)
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Mono:wght@300;400&display=swap');
+
+/* ── Variables ──────────────────────────────── */
+:root {
+  --bg:         #0a0a0a;
+  --surface:    #111111;
+  --border:     #222222;
+  --accent:     #e8d5b0;
+  --accent2:    #c0392b;
+  --text:       #f0ece4;
+  --muted:      #6b6560;
+  --font-head:  'Playfair Display', Georgia, serif;
+  --font-mono:  'DM Mono', 'Courier New', monospace;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset ──────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Base ───────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-weight: 300;
+  line-height: 1.75;
+  max-width: 860px;
+  margin-inline: auto;
+  padding: 4rem 2rem;
+  -webkit-font-smoothing: antialiased;
+
+  /* ── Centering Logic ── */
+  display: flex;
+  flex-direction: column;
+  align-items: center;    /* Centers elements horizontally */
+  text-align: center;     /* Centers text within elements */
+}
+
+/* ── Headings ───────────────────────────────── */
+h1 {
+  font-family: var(--font-head);
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.7s ease both;
+}
+
+h2 {
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 3rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  width: fit-content;    /* Keeps border tight to centered text */
+}
+
+/* ── Paragraph ──────────────────────────────── */
+p {
+  color: #b8b0a8;
+  font-size: 0.95rem;
+  max-width: 60ch;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Profile Image ──────────────────────────── */
+img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  display: block;
+  margin-bottom: 2rem;
+  box-shadow: 0 0 30px rgba(232, 213, 176, 0.15);
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+
+/* ── Links ──────────────────────────────────── */
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+a:hover {
+  border-bottom-color: var(--accent);
+}
+
+/* ── List (social) ──────────────────────────── */
+ul {
+  list-style: none;
+  display: flex;
+  justify-content: center; /* Centers the row of icons */
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+ul li a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font-size: 1.2rem;
+  color: var(--muted);
+  transition: all var(--transition);
+}
+
+ul li a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(232, 213, 176, 0.12);
+}
+
+/* ── Call to Action Link ────────────────────── */
+body > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  border-radius: 3px;
+  border: none;
+  margin-bottom: 3rem;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+body > a:hover {
+  background: #f5e8cc;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232, 213, 176, 0.2);
+}
+
+/* ── Selection & Scrollbar ──────────────────── */
+::selection {
+  background: rgba(232, 213, 176, 0.2);
+  color: var(--accent);
+}
+
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── Animation ──────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 600px) {
+  body { padding: 2.5rem 1.25rem; }
+  h1   { font-size: 2.2rem; }
+}
